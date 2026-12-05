@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Tracker</title>
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+
+        <!-- Top Navigation Header -->
+        <header class="main-header">
+            <div class="logo">
+                <span class="logo-icon">💰</span>
+                <h2>Personal Finance Tracker</h2>
+            </div>
+            <div id="userInfo" class="user-info hidden">
+                <span>Welcome, <strong id="loggedInUsername">User</strong></span>
+                <button id="logoutBtn" class="btn btn-outline">Logout</button>
+            </div>
+        </header>
+
+        <!-- Notification Banner -->
+        <div id="alertBox" class="alert hidden"></div>
+
+        <!-- AUTHENTICATION CONTAINER (Register & Login) -->
+        <div id="authContainer" class="auth-wrapper">
+            <div class="auth-card">
+                <!-- Tabs to switch between Login and Register -->
+                <div class="auth-tabs">
+                    <button id="loginTab" class="tab-btn active">Login</button>
+                    <button id="registerTab" class="tab-btn">Register</button>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <form id="loginForm" class="auth-form">
+                    <h3>Welcome Back</h3>
+                    <p class="subtitle">Log in to manage your finances securely</p>
+                    <div class="form-group">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" placeholder="Enter your username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Log In</button>
+                </form>
+
+                <!-- REGISTER FORM -->
+                <form id="registerForm" class="auth-form hidden">
+                    <h3>Create Account</h3>
+                    <p class="subtitle">Join today to start tracking incomes and expenses</p>
+                    <div class="form-group">
+                        <label for="regUsername">Username</label>
+                        <input type="text" id="regUsername" placeholder="Choose a username" required minlength="3" maxlength="20">
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" placeholder="Minimum 6 characters" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn btn-success btn-block">Register</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- MAIN DASHBOARD CONTAINER (Visible after authentication) -->
+        <main id="dashboardContainer" class="dashboard-wrapper hidden">
+            
+            <!-- Summary Metric Cards -->
+            <section class="summary-cards">
+                <div class="card card-income">
+                    <div class="card-title">Total Income</div>
+                    <div id="totalIncome" class="card-value">₹0.00</div>
+                </div>
+                <div class="card card-expense">
+                    <div class="card-title">Total Expenses</div>
+                    <div id="totalExpenses" class="card-value">₹0.00</div>
+                </div>
+                <div class="card card-balance">
+                    <div class="card-title">Current Balance</div>
+                    <div id="netBalance" class="card-value">₹0.00</div>
+                </div>
+            </section>
+
+            <!-- Action Forms Grid (Add Income & Add Expense) -->
+            <section class="forms-grid">
+                
+                <!-- Add Income Form -->
+                <div class="form-card">
+                    <h3>➕ Add Income</h3>
+                    <form id="addIncomeForm">
+                        <div class="form-group">
+                            <label for="incomeSource">Source</label>
+                            <input type="text" id="incomeSource" placeholder="e.g., Salary, Freelancing" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="incomeAmount">Amount (₹)</label>
+                            <input type="number" id="incomeAmount" step="0.01" min="0.01" placeholder="e.g., 50000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="incomeDate">Date</label>
+                            <input type="date" id="incomeDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="incomeDescription">Description</label>
+                            <input type="text" id="incomeDescription" placeholder="e.g., Monthly salary" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Save Income</button>
+                    </form>
+                </div>
+
+                <!-- Add Expense Form -->
+                <div class="form-card">
+                    <h3>➖ Add Expense</h3>
+                    <form id="addExpenseForm">
+                        <div class="form-group">
+                            <label for="expenseDescription">Description</label>
+                            <input type="text" id="expenseDescription" placeholder="e.g., Groceries" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="expenseAmount">Amount (₹)</label>
+                            <input type="number" id="expenseAmount" step="0.01" min="0.01" placeholder="e.g., 2500" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="expenseCategory">Category</label>
+                            <select id="expenseCategory" required>
+                                <option value="" disabled selected>Select category</option>
+                                <option value="Food">Food</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Education">Education</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Health">Health</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="expenseDate">Date</label>
+                            <input type="date" id="expenseDate" required>
+                        </div>
+                        <button type="submit" class="btn btn-danger btn-block">Save Expense</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Recent Transactions Table -->
+            <section class="transactions-section">
+                <div class="section-header">
+                    <h3>📋 Recent Transactions</h3>
+                </div>
+                <div class="table-responsive">
+                    <table class="transaction-table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Description / Source</th>
+                                <th>Category / Source</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionTableBody">
+                            <tr>
+                                <td colspan="6" class="text-center">No transactions recorded yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Edit Transaction Modal Overlay -->
+            <div id="editModal" class="modal-overlay hidden">
+                <div class="modal-card">
+                    <div class="modal-header">
+                        <h3 id="modalTitle">✏️ Edit Transaction</h3>
+                        <button id="closeModalBtn" class="close-btn">&times;</button>
+                    </div>
+                    <form id="editTransactionForm">
+                        <input type="hidden" id="editId">
+                        <input type="hidden" id="editType">
+
+                        <div class="form-group">
+                            <label id="editField1Label" for="editField1">Description / Source</label>
+                            <input type="text" id="editField1" required>
+                        </div>
+
+                        <!-- Dynamic container for 2nd field (Description or Category Dropdown) -->
+                        <div id="editField2Group" class="form-group">
+                            <label id="editField2Label" for="editField2Text">Description</label>
+                            <input type="text" id="editField2Text">
+                            <select id="editCategorySelect" class="hidden">
+                                <option value="Food">Food</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Education">Education</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Health">Health</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editAmount">Amount (₹)</label>
+                            <input type="number" id="editAmount" step="0.01" min="0.01" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editDate">Date</label>
+                            <input type="date" id="editDate" required>
+                        </div>
+
+                        <div class="modal-actions">
+                            <button type="button" id="cancelEditBtn" class="btn btn-outline">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Update Transaction</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
